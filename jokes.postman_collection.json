@@ -1,0 +1,194 @@
+{
+	"info": {
+		"_postman_id": "d58afdc0-f16e-4b67-aa10-4b6320430f79",
+		"name": "jokes",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "29211613"
+	},
+	"item": [
+		{
+			"name": "random-joke",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const respJson = pm.response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Response is JSON\", function () {",
+							"    const contentType = pm.response.headers.get(\"Content-Type\");",
+							"    pm.expect(contentType).to.include(\"application/json\");",
+							"});",
+							"",
+							"pm.test(\"Joke has standard structure\", function () {",
+							"    pm.expect(respJson).to.have.all.keys('id', 'type', 'setup', 'punchline');",
+							"});",
+							"",
+							"pm.test(\"Joke has valid ID\", function () { ",
+							"    pm.expect(respJson.id).to.be.a('number');",
+							"    pm.expect(respJson.id).greaterThan(0)",
+							"    pm.expect(respJson.id).lessThan(500)",
+							"});",
+							"",
+							"pm.test(\"Setup has minimal length\", function () { ",
+							"    pm.expect(respJson.punchline).to.be.a('string');",
+							"    pm.expect(respJson.punchline.length).greaterThan(10)",
+							"}); ",
+							"",
+							"pm.test(\"Punchline has reasonable length\", function () {",
+							"    const punchlineLength = respJson.punchline.length;",
+							"    pm.expect(punchlineLength).to.be.at.least(5);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3005/jokes/random",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3005",
+					"path": [
+						"jokes",
+						"random"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "general-jokes",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Returns 10 general jokes\", function () {",
+							"    const respJson = pm.response.json();",
+							"    for (let i = 0; i < respJson.length; i++) {",
+							"        pm.expect(respJson[i].type).to.equal(\"general\");",
+							"    }",
+							"    pm.expect(respJson.length).to.equal(10);",
+							"});",
+							"",
+							"pm.test(\"All general jokes have unique IDs\", function () {",
+							"    const jokes = pm.response.json();",
+							"    const ids = jokes.map(j => j.id);",
+							"    pm.expect(new Set(ids).size).to.equal(10); // No duplicates",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3005/jokes/general/ten",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3005",
+					"path": [
+						"jokes",
+						"general",
+						"ten"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "joke-types",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const respJson = pm.response.json();",
+							"const expectedList = [\"general\", \"knock-knock\", \"programming\", \"dad\"];",
+							"",
+							"pm.test(\"Response is JSON array\", function () {",
+							"    pm.expect(Array.isArray(respJson), \"Response is NOT JSON array\").to.be.true;",
+							"});",
+							"",
+							"pm.test(\"Response jokes match expected list\", function () {",
+							"    pm.expect(respJson).to.eql(expectedList);",
+							"    pm.expect(respJson.length).to.eql(4);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3005/types",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3005",
+					"path": [
+						"types"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
