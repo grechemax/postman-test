@@ -65,12 +65,10 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "http://localhost:3005/jokes/random",
-					"protocol": "http",
+					"raw": "{{base_url}}/jokes/random",
 					"host": [
-						"localhost"
+						"{{base_url}}"
 					],
-					"port": "3005",
 					"path": [
 						"jokes",
 						"random"
@@ -122,12 +120,10 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "http://localhost:3005/jokes/general/ten",
-					"protocol": "http",
+					"raw": "{{base_url}}/jokes/general/ten",
 					"host": [
-						"localhost"
+						"{{base_url}}"
 					],
-					"port": "3005",
 					"path": [
 						"jokes",
 						"general",
@@ -177,18 +173,46 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "http://localhost:3005/types",
-					"protocol": "http",
+					"raw": "{{base_url}}/types",
 					"host": [
-						"localhost"
+						"{{base_url}}"
 					],
-					"port": "3005",
 					"path": [
 						"types"
 					]
 				}
 			},
 			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": ""
 		}
 	]
 }
